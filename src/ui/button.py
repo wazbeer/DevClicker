@@ -33,8 +33,6 @@ class Button:
         else:
             return False
 
-
-
     def draw(self,screen):
 
         color = self.hover_color if self.is_hovered else self.base_color

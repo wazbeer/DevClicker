@@ -1,16 +1,25 @@
 import pygame
 
+from core.scene_manager import SceneManager
+from models.player import Player
 from scenes.game_scene import GameScene
+from storage.save_manager import SaveManager
 
 
 class GameEngine:
     def __init__(self):
         pygame.init()
+        self.save_manager = SaveManager()
+        self.player = Player()
+        saved_data = self.save_manager.load()
+        if saved_data is not None:
+            self.player.from_dict(saved_data)
         self.screen = pygame.display.set_mode((450, 750))
         pygame.display.set_caption("DevClicker")
         self.clock = pygame.time.Clock()
         self.running = True
-        self.current_scene = GameScene()
+        self.scene_manager = SceneManager()
+        self.scene_manager.set_scene(GameScene(self.scene_manager,self.player))
 
     def run(self):
         while self.running:
@@ -22,15 +31,16 @@ class GameEngine:
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                save_data = self.player.to_dict()
+                self.save_manager.save(save_data)
                 self.running = False
                 return
-            self.current_scene.handle_event(event)
+            self.scene_manager.handle_event(event)
 
     def update(self, dt:float):
-        self.current_scene.update(dt)
-        pass
+        self.scene_manager.update(dt)
 
     def render(self):
         self.screen.fill((30, 30, 30))
-        self.current_scene.draw(self.screen)
+        self.scene_manager.draw(self.screen)
         pygame.display.flip()

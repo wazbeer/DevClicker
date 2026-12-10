@@ -1,9 +1,11 @@
 class Project:
-    def __init__(self, title:str, target_progress:int, current_progress:int, reward:int):
+    def __init__(self, title:str, target_progress:int, current_progress:int, reward:int, required_level:int, exp_reward:int):
         self.title = title
         self.target_progress = target_progress
         self.current_progress = current_progress
         self.reward = reward
+        self.exp_reward = exp_reward
+        self.required_level = required_level
 
     def add_progress(self, amount: float) -> bool:
         self.current_progress += amount

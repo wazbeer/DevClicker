@@ -18,7 +18,6 @@ class ProgressBar():
     def set_value(self, value:int):
         self.current_value = max(0, min(value, self.max_value))
 
-
     def draw(self, screen):
         ratio = min(max(self.current_value / self.max_value, 0.0), 1.0)
         fill_width = int(self.rect.width * ratio)
