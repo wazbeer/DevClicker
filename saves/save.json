@@ -1,7 +1,7 @@
 {
-    "money": 0,
+    "money": 10,
     "level": 1,
-    "exp": 0,
+    "exp": 6,
     "exp_to_next_level": 20,
     "click_power": 1.0,
     "passive_power": 0.25,
