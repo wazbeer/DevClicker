@@ -10,6 +10,7 @@ from storage.save_manager import SaveManager
 class GameEngine:
     def __init__(self):
         pygame.init()
+        pygame.mixer.pre_init(frequency=44100, size=-16, channels=2, buffer=512)
         self.save_manager = SaveManager()
         self.player = Player()
         saved_data = self.save_manager.load()

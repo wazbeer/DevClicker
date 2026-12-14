@@ -81,7 +81,7 @@ class GameScene(BaseScene):
 
     def draw(self,screen):
         # отрисовка стола //placeholder
-        pygame.draw.rect(screen, (255, 0, 0), pygame.Rect(60, 470, 500, 250))  # зона коллизии
+        pygame.draw.rect(screen, (56, 52, 52), pygame.Rect(50, 470, 500, 2500), border_radius=6)  # зона коллизии
         # монитор
         pygame.draw.rect(screen, (60, 60, 70), pygame.Rect(120, 600, 20, 50), border_radius=5)  # ножка
         pygame.draw.rect(screen, (80, 80, 90), pygame.Rect(60, 510, 150, 105), border_radius=5)  # монитор

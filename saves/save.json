@@ -1,18 +1,18 @@
 {
-    "money": 1693813,
-    "level": 27,
-    "exp": 88012,
-    "exp_to_next_level": 745039,
-    "click_power": 24.0,
-    "passive_power": 150021.25,
+    "money": 0,
+    "level": 1,
+    "exp": 0,
+    "exp_to_next_level": 20,
+    "click_power": 1.0,
+    "passive_power": 0.25,
     "upgrades": [
         {
             "name": "Клавиатура",
-            "level": 23
+            "level": 0
         },
         {
             "name": "Кофеварка",
-            "level": 24
+            "level": 0
         }
     ],
     "current_project": null
