@@ -3,6 +3,7 @@ import pygame
 from core.scene_manager import SceneManager
 from models.player import Player
 from scenes.game_scene import GameScene
+from scenes.start_scene import StartScene
 from storage.save_manager import SaveManager
 
 
@@ -19,7 +20,8 @@ class GameEngine:
         self.clock = pygame.time.Clock()
         self.running = True
         self.scene_manager = SceneManager()
-        self.scene_manager.set_scene(GameScene(self.scene_manager,self.player))
+        self.game_scene = GameScene(player=self.player, scene_manager=self.scene_manager)
+        self.scene_manager.set_scene(StartScene(scene_manager=self.scene_manager, game_scene=self.game_scene))
 
     def run(self):
         while self.running:
